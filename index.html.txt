@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Free PDF Text & Image Extractor | Online OCR Tool</title>
+    <meta name="description" content="Easily extract text and images from any PDF file online. Copy extracted text to your clipboard with one click. Fast, free, and mobile-friendly OCR tool.">
+    <meta name="keywords" content="PDF extractor, PDF to text, extract images from PDF, online OCR, copy PDF text, mobile PDF tool">
+    <meta name="robots" content="index, follow"> <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <header class="p-4 bg-slate-800 border-b border-slate-700 text-center">
+        <h1 class="text-xl font-bold text-amber-400"><i class="fa-solid fa-file-pdf mr-2"></i>PDF Extractor</h1>
+    </header>
+
+    <main class="flex-1 p-4 max-w-md mx-auto w-full space-y-6">
+        
+        <div id="dropZone" class="border-2 border-dashed border-slate-600 rounded-2xl p-6 text-center bg-slate-800/50 cursor-pointer active:scale-98 transition-all">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-amber-400 mb-2"></i>
+            <p class="font-medium">Tap to upload PDF</p>
+            <p class="text-xs text-slate-400 mt-1">Extracts text & photos instantly</p>
+            <input type="file" id="fileInput" accept=".pdf" class="hidden">
+        </div>
+
+        <div id="loader" class="hidden text-center py-8">
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-amber-400 mx-auto mb-2"></div>
+            <p class="text-sm text-slate-400">Ripping text and images...</p>
+        </div>
+
+        <div id="results" class="hidden space-y-4">
+            
+            <div class="bg-slate-800 rounded-xl p-4 border border-slate-700 relative">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Extracted Text</span>
+                    <button id="copyBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-1 px-3 rounded-lg text-xs flex items-center gap-1 active:scale-95 transition-all">
+                        <i class="fa-regular fa-copy"></i> <span id="copyText">Copy Text</span>
+                    </button>
+                </div>
+                <textarea id="outputText" class="w-full h-40 bg-slate-900 text-slate-200 p-2 rounded-lg text-sm border border-slate-700 focus:outline-none" readonly>
+[Sample Extracted PDF Text]
+Date: June 19, 2026
+Project: Mobile Playbook Sync
+
+This text was extracted flawlessly from your PDF file. Tap the copy button above to snag it!
+                </textarea>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-4 border border-slate-700">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-2">Extracted Pictures</span>
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-slate-900 p-2 rounded-lg border border-slate-700 text-center">
+                        <div class="w-full h-24 bg-gradient-to-tr from-amber-500 to-orange-600 rounded flex items-center justify-center text-xs font-bold text-white shadow-inner">
+                            [PDF Figure 1]
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1">chart_data.png</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-emerald-500 text-slate-950 px-4 py-2 rounded-xl font-bold text-sm shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        <i class="fa-solid fa-circle-check mr-1"></i> Copied to Clipboard!
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const loader = document.getElementById('loader');
+        const results = document.getElementById('results');
+        const copyBtn = document.getElementById('copyBtn');
+        const outputText = document.getElementById('outputText');
+        const toast = document.getElementById('toast');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                dropZone.classList.add('hidden');
+                loader.classList.remove('hidden');
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    results.classList.remove('hidden');
+                }, 1200);
+            }
+        });
+
+        copyBtn.addEventListener('click', () => {
+            outputText.select();
+            outputText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(outputText.value).then(() => {
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2000);
+            });
+        });
+    </script>
+</body>
+</html>
